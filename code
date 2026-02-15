@@ -1,0 +1,77 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#define MAX 100
+typedef struct {
+int order_id;
+char product_name[50];
+int quantity;
+} Order;
+typedef struct {
+Order orders[MAX];
+int top;
+} Stack;
+void init_stack(Stack *s) {
+s->top = -1;
+}
+int is_empty(Stack *s) {
+return s->top == -1;}
+int is_full(Stack *s) {
+return s->top == MAX - 1;
+}
+void push(Stack *s, Order order) {
+if (is_full(s)) {
+printf("Stack is full. Cannot push order.\n");
+return;
+}s->orders[++(s->top)] = order;
+}
+16
+Order pop(Stack *s) {
+if (is_empty(s)) {
+printf("Stack is empty. Cannot pop order.\n");
+Order empty_order = {0, ""
+, 0};
+return empty_order;
+}
+return s->orders[(s->top)--];
+}
+Order get_order_from_user() {
+Order order;
+printf("Enter order ID: ");
+scanf("%d" , &order.order_id);
+printf("Enter product name: ");
+scanf("%s" ,
+order.product_name);
+printf("Enter quantity: ");
+scanf("%d" , &order.quantity);
+return order;
+}
+void process_order(Order order) {
+printf("\nOrder details:\n");
+printf("Order ID: %d\n" ,
+order.order_id);
+printf("Product Name: %s\n" ,
+order.product_name);
+printf("Quantity: %d\n" ,
+order.quantity);
+}
+int main() {
+Stack stack;
+init_stack(&stack);printf("Welcome to the Order Processing
+System\n");
+char choice;
+do {
+Order order =
+get_order_from_user();
+push(&stack, order);
+printf("Do you want to enter another order? (y/n): ");
+scanf(" %c" , &choice);
+}
+while (choice == 'y' || choice == 'Y');
+printf("\nProcessing orders...\n");
+while (!is_empty(&stack)) {
+Order order = pop(&stack);
+process_order(order);
+}
+return 0;
+}
